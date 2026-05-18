@@ -1,0 +1,32 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.10
+    commands:
+      - echo "Installing dependencies..."
+      - pip install --upgrade pip
+      - pip install sagemaker boto3
+      # If you add a requirements.txt, uncomment the next line:
+      # - pip install -r requirements.txt
+  
+  pre_build:
+    commands:
+      - echo "Running tests..."
+      # - pytest tests/
+  
+  build:
+    commands:
+      - echo "Executing SageMaker Pipeline upsert..."
+      # You can specify exact arguments or environment variables here if required
+      - python -c "from pipeline import pipeline; pipeline.upsert()"
+  
+  post_build:
+    commands:
+      - echo "Build and pipeline execution completed on `date`"
+
+artifacts:
+  files:
+    - endpoint-config-template.json
+    - buildspec.yml
