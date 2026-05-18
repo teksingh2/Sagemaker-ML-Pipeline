@@ -7,14 +7,14 @@ phases:
     commands:
       - echo "Installing dependencies..."
       - pip install --upgrade pip
-      - pip install sagemaker boto3
+      - pip install sagemaker boto3 pytest pandas numpy scikit-learn
       # If you add a requirements.txt, uncomment the next line:
       # - pip install -r requirements.txt
   
   pre_build:
     commands:
-      - echo "Running tests..."
-      # - pytest tests/
+      - echo "Running unit tests before pushing updates..."
+      - python -m pytest tests/unit/
   
   build:
     commands:
